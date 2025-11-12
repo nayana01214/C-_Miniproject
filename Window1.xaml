@@ -1,0 +1,69 @@
+private void Save_Click(object sender, RoutedEventArgs e)
+{
+try
+{
+con.Open();
+alCommand cmd = con.CreateCommand();
+cmd.Command Type = Command Type.Text;
+cmd.CommandText = "insert into employee values('' + empid.Text + "''" +
+dept.Text + ''''' + phone.Text + "' " + email.Text + '' '" + salary.Text + ')";
+cmd.ExecuteNonQuery(;
+con.Close();
+displayall);
+MessageBox.Show("Record inserted successfully");
+}
+
+catch (Exception ex)
+{
+MessageBox.Show(ex.Message);
+}
+
+
+public void displayall)
+{
+con.Open();
+SqlCommand cmd = con.CreateCommand();
+cmd.Command Type = Command Type.Text;
+cmd.CommandText = "select * from employee";
+cmd. ExecuteNonQuery);
+DataTable dt = new DataTable;
+SqlDataAdapter da = new SqlDataAdaptercmd);
+da. Filldt);
+grid.ItemsSource = dt.DefaultView;
+con.Close();
+
+private void Display_Click(object sender, RoutedEventArgs e)
+displayall);
+}
+quiT
+Window1.xaml
+Double Click o n UPDATE Button
+SAVE DISPLAY U P D AT E DELETE quiT
+private void Update_Click(object sender, Routed EventArgs e)
+con.Open(; lCommand cmd = con.CreateCommand();
+cmd.CommandType = CommandType. Text;
+cmd.CommandText = "update employee set empname=' + name.Text + '', dept="'' + dept.Text + '''
+, phone='' + phone.Text + '", salary="" + salary.Text + '"' where empid="' + empid.Text + ' ' ;
+cmd. ExecuteNonQuery();
+con.Close();
+displayall);
+MessageBox.Show("Record updated successfully");
+}
+
+private void Delete_Click(object sender, RoutedEventArgs e)
+{
+con.Open();
+Sql Command cmd = con.CreateCommand() ;
+cmd.CommandType = CommandType.Text;
+cmd.CommandText = "delete from employee where empid="" + empid Text +''';
+cmd.ExecuteNonQuery();
+con.Close();
+displayall);
+MessageBox.Show("Record deleted successfully");
+}
+
+private void Quit_Click(object sender, RoutedEventArgs e)
+System.Diagnostics.Process.GetCurrentProcess().Kill();
+}
+}
+}
